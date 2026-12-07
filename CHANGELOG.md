@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-07
+
+Documentation release. No changes to pricing behaviour.
+
+### Added
+- `docs/VALIDATION_GUIDE.md`: guide book to the 83 tests, with theory, method and measured
+  errors. It also quantifies the analytic engine's error for barriers on sloped curves.
+
+### Fixed
+- README and TECHNICAL.md: the Haug barrier benchmark covers ten values from Table 4-13, not
+  the whole table, and Monte Carlo is tested on four of them, not all ten.
+
 ## [0.3.1] - 2026-12-01
 
 First release on PyPI. No changes to pricing behaviour.
@@ -40,5 +52,6 @@ First release on PyPI. No changes to pricing behaviour.
 - 18 new tests (83 in total); CI installs the package and runs all examples.
 - Docs: TECHNICAL.md section 13, README and ROADMAP updates; `examples/india_nse.py`.
 
+[0.3.2]: https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/releases/tag/v0.3.0

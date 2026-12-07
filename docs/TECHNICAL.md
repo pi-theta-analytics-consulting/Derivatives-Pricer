@@ -447,6 +447,9 @@ res.price, res.premium, res.greeks, res.greeks_total(), res.stderr, res.elapsed
 
 ## 9. Validation
 
+Every test is described, with its theory and measured error, in the
+[Validation Guide Book](VALIDATION_GUIDE.md).
+
 The test suite (`python -m pytest -q`, 83 tests; the 18 Indian-market tests are described in §13.7) checks published benchmarks,
 no-arbitrage identities and cross-engine agreement.
 
@@ -456,7 +459,7 @@ no-arbitrage identities and cross-engine agreement.
 |---|---|---|---|
 | Black-Scholes, S=42 K=40 r=10% σ=20% T=0.5 | Hull: call 4.7594, put 0.8086 | Analytic | $10^{-4}$ |
 | American put, S=K=50 r=10% σ=40% T=5/12 | Hull: ≈ 4.28 | Tree (2,000 steps), FD, MC | $3\times10^{-3}$ / $5\times10^{-3}$ / 0.03 |
-| Barriers: all 10 cases of Haug (2007) Table 4-13 (S=100, T=0.5, r=8%, q=4%, σ=25%, rebate 3) | Haug | Analytic, FD (all 10), MC (4 cases) | $10^{-4}$ / $2\times10^{-3}$ / $4\,\text{se} + 0.01$ |
+| Barriers: 10 values from Haug (2007) Table 4-13 (S=100, T=0.5, r=8%, q=4%, σ=25%, rebate 3) | Haug | Analytic, FD (all 10), MC (4 cases) | $10^{-4}$ / $2\times10^{-3}$ / $4\,\text{se} + 0.01$ |
 
 ### 9.2 Identities and consistency
 

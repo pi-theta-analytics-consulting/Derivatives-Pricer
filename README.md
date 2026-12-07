@@ -20,7 +20,7 @@ identities in 83 automated tests. Models, numerics and limitations are documente
 |---|---|---|
 | ![India NSE tab](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/india_nse.png) | ![Multi-curve builder](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/multicurve.png) | ![Chart](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/charts.png) |
 
-> **Status:** v0.3.1, Phase 1 of a six-phase [roadmap](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/docs/ROADMAP.md) complete. A research and
+> **Status:** v0.3.2, Phase 1 of a six-phase [roadmap](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/docs/ROADMAP.md) complete. A research and
 > learning tool, not production software: dated calendars and day counts cover INR only so
 > far (other currencies in Phase 2), smile is not in the dynamics, and the bundled market
 > quotes are illustrative. See the [changelog](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/CHANGELOG.md).
@@ -78,10 +78,24 @@ if set. Add `--with-claude` to also open a Claude Code terminal in the project f
 
 ## Validation
 
-`tests/test_pricing.py` checks against published values and no-arbitrage identities:
+**[Validation Guide Book](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/docs/VALIDATION_GUIDE.md)**: all 83 test cases, with the theory behind
+each, what was tested and the measured error.
+
+| Kind of evidence | Cases |
+|---|---:|
+| Published benchmarks (Hull, Haug) | 26 |
+| Curves reprice their input quotes | 13 |
+| Independent methods agree | 11 |
+| Software behaviour and edge cases | 11 |
+| No-arbitrage identities | 8 |
+| Market conventions (NSE, MIBOR OIS) | 8 |
+| Curve consistency | 6 |
+| **Total** | **83** |
+
+Highlights:
 
 * Hull's Black-Scholes example (4.7594 / 0.8086) and American put (≈4.28)
-* All ten Haug (2007) Table 4-13 barrier values, matched by analytic, FD and MC engines
+* Ten barrier values from Haug (2007) Table 4-13, matched by the analytic and FD engines (four of them also by MC)
 * Put-call parity, in/out barrier parity, digital = call-spread limit, cash + asset digital = call
 * Bump Greeks vs closed-form Greeks
 * Bootstrapped curve reprices every input deposit and swap exactly
@@ -104,6 +118,7 @@ derivpricer/          pricing library (core imports only NumPy/SciPy)
 tests/                benchmark tests
 examples/             scripted usage (quickstart, multi-curve, India/NSE)
 docs/ROADMAP.md       phase plan
+docs/VALIDATION_GUIDE.md  the 83 tests: theory, method and results
 docs/TECHNICAL.md     technical documentation: models, numerics, conventions, validation, limitations
 main.py               GUI entry point
 ```
@@ -159,6 +174,7 @@ live data**: load your own via the GUI (Multi-Curve tab → Load JSON) or
 * Prices are per unit of notional. For FX the price is in domestic currency per unit of foreign currency; the GUI also shows pips and % of foreign notional.
 * Vol is Black implied vol at the strike. Barrier pricing under smile (local or stochastic vol) is Phase 3.
 * The single-curve builder uses annual fixed legs. The multi-curve builder supports OIS, IBOR projection and FX-implied curves, but without day counts, spot lags or payment calendars (Phase 2, QuantLib). Long-dated cross-currency basis swaps are not yet an input: the FX-implied curve extrapolates flat-forward past the last FX forward.
+* Analytic barrier prices assume flat rates. On sloped curves use FD or MC: the gap is about 1.2% in the guide book's EURUSD example.
 * Barriers are continuously monitored. Discrete monitoring (Broadie-Glasserman shift) is Phase 3.
 
 ## Adding a product or engine

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "derivpricer"
-version = "0.3.1"
+version = "0.3.2"
 description = "Validated multi-engine derivatives pricer: FX & equity options, OIS multi-curve, Indian (NSE/CCIL) market conventions"
 readme = "README.md"
 license = "MIT"
